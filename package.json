@@ -1,0 +1,35 @@
+{
+  "name": "opencode-token-monitor",
+  "version": "1.0.0",
+  "description": "OpenCode Token Monitor Plugin — track AI token usage and costs",
+  "main": "ts/index.js",
+  "files": [
+    "ts/",
+    "bin/",
+    "scripts/",
+    "README.md"
+  ],
+  "opencode": {
+    "plugins": {
+      "tokenMonitor": {
+        "entry": "./ts/index.js",
+        "factory": "tokenMonitor"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test-watch": "vitest",
+    "postinstall": "node scripts/postinstall.js",
+    "prepare": "node scripts/postinstall.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "opencode": ">=1.0.0"
+  },
+  "license": "MIT"
+}
